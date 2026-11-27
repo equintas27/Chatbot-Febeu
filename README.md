@@ -261,11 +261,9 @@ Exemplo de resposta:
 {
     "question": "Quais são os serviços da FEBEU?",
     "answer": "Resposta baseada na informação institucional...",
-    "duration": 5.2
+    "duration": 15.2
 }
 ```
-
-O valor de duração é ilustrativo.
 
 Também utilizei a documentação automática disponibilizada pelo FastAPI para testar os endpoints através do Swagger UI.
 
