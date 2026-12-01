@@ -1,15 +1,3 @@
-## HomeOffice
-- Skeelo
-- Estante Mágica
-- netLex
-- Asaas
-- QuintoAndar
-- Estuda. com
-- iFood
-- Heineken
-- Sicoob
-- TOTVS
-
 ## Funcionalidades do chatbot:
 
 1- Apresentar a FEBEU e a sua história.
@@ -53,45 +41,6 @@ Tabela messages: mensagens trocadas.
 5- Encaminhar perguntas: enviar aos fundadores as questões que o chatbot não consegue responder com segurança.
 
 
-### Conversação:
-```text
-Visitante entra no chatbot
-     |
-     v
-Backend cria uma conversa
-     |
-     v
-conversation_id: abc123
-    	|
-    	v
-Visitante envia uma mensagem
-    	|
-    	v
-Backend guarda a mensagem
-    	|
-    	v
-Chatbot responde
-    	|
-    	v
-Backend guarda a resposta
-	      conversations
-      -------------
-id
-created_at
-status
-     |
-     | 1:N
-     |
-     v
-     messages
-     --------
-     id
-     conversation_id
-     content
-     role
-     created_at
-```
-
 ### Funcionamento das mensagens
 Quando o visitante enviar uma pergunta, o backend deverá:
 1. Receber a mensagem.
@@ -110,7 +59,7 @@ user	          Mensagem enviada pelo visitante.
 assistant	     Resposta gerada pelo chatbot.
 
 ## Sistema RAG
-Agora vamos estudar como o backend vai:
+
 1. Receber a pergunta.
 2. Procurar informação nos documentos institucionais da FEBEU.
 3. Seleccionar os conteúdos relevantes.
@@ -127,117 +76,41 @@ Agora vamos estudar como o backend vai:
 5. Velocidade de resposta.
 
 
-```text
-Website FEBEU
-     |
-     v
-Backend Python (FastAPI)
-     |
-     v
-Sistema RAG
-     |
-     +---- Base de Conhecimento
-     |
-     +---- Modelo de IA
-     |
-     v
-Resposta ao visitante
-```
-
 
 ## Estrutura do projecto
 ```text
 febeu-chatbot/
 │
 ├── app/
-│   ├── main.py
 │   │
 │   ├── api/
-│   │   └── routes/
-│   │       └── chat.py
-│   │
-│   ├── core/
-│   │   └── config.py
+│   │   └── chat.py
+│   │   ├── get_connect.py
+|   |   ├── health.py
 │   │
 │   ├── database/
-│   │   ├── connection.py
-│   │   └── models/
-│   │       ├── conversation.py
-│   │       └── message.py
-│   │
-│   ├── schemas/
-│   │   └── chat.py
+│   │   ├── chromaDb.py
+│   │   └── database.py
 │   │
 │   ├── services/
-│   │   └── chat_service.py
-│   │
+│   │   └── aux_chunking.py
+│   │   ├── chunking.py
+|   |   ├── markdown_parser.py
+|   |   ├── tokenizer.py
 │   ├── rag/
-│   │   ├── ingestion.py
-│   │   ├── retriever.py
-│   │   └── chain.py
+│   │   ├── embedder.py
+│   │   ├── gen_embeddings.py
+│   │   └── retriever.py
 │   │
 │   └── llm/
 │       └── provider.py
-│
+├── main.py
 ├── knowledge_base/
-│
-├── tests/
+│   ├── FEBEU_ENTERPRISE.md
 │
 ├── .env
-├── .env.example
 ├── .gitignore
-├── requirements.txt
+├── pyproject.toml
 └── README.md
 ```
-
-### Ordem de execução
-
-A ordem será:
-1. Criar a estrutura do projecto.
-2. Configurar o ambiente Python.
-3. Instalar as dependências.
-4. Criar a primeira aplicação FastAPI.
-5. Configurar o PostgreSQL.
-6. Desenvolver o sistema RAG.
-7. Integrar os modelos de IA.
-8. Implementar o encaminhamento para os fundadores.
-
-
-
-# Chatbot-Febeu
-Implementar o chatbot da empresa Febeu
-1. psycopg
-O Psycopg é um driver que permite às aplicações Python comunicar com o PostgreSQL.
-
-Com ele podemos:
-- Estabelecer ligações à base de dados.
-- Executar consultas SQL.
-- Inserir, actualizar e eliminar registos.
-- Recuperar resultados das consultas.
-2. asyncpg
-O asyncpg também permite comunicar com PostgreSQL, mas foi desenvolvido especificamente para trabalhar com operações assíncronas através de asyncio.
-
-
-uvicorn app.main:app --reload -> Executar o projecto
-
-APIRouter() — cria um conjunto de rotas que poderá ser integrado no FastAPI. Define endpoints que pertencem a um grupo.
-get_connection() — estabelece a conexão com PostgreSQL.
-SELECT current_database() — consulta o nome da base de dados actual.
-fetchone() — obtém o resultado da consulta.
-connection.close() — fecha a conexão, mesmo que ocorra algum erro.
-
-São unidades de texto utilizadas pelos modelos de linguagem. Um token pode representar uma palavra inteira, parte de uma palavra ou até pontuação.
-
-Não são exactamente equivalentes a palavras.
-
-sudo docker compose exec fastapi python -c "from app.database.database import get_connection; conn = get_connection(); cur = conn.cursor(); cur.execute('SELECT current_database()'); print(cur.fetchone()); cur.close(); conn.close()" 
-
-
-Referências
-
-(HTTPExceptions)[https://fastapi.tiangolo.com/pt/reference/exceptions/#fastapi.HTTPException.status_code]
-(IBM)[https://www.ibm.com/br-pt/think/architectures/rag-cookbook/ui]
-
-
-## Tenho que estudar
 
