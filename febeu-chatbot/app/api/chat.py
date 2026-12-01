@@ -3,6 +3,10 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 from app.rag.retriever import retriever_knowledge
 from app.llm.provider import FEBEUGenerator
+from app.rag.indexer import index_knowledge
+
+generator = FEBEUGenerator()
+collection = index_knowledge()
 
 router = APIRouter()
 
@@ -16,10 +20,9 @@ def ask_question(chat_request: ChatRequest):
     query = chat_request.question
 
     start_generator = time.perf_counter()
-    generator = FEBEUGenerator()
     #print(f"Generator initialization: {time.perf_counter() - start_generator:.2f}s")
 
-    result = retriever_knowledge(query, 10)
+    result = retriever_knowledge(collection, query, 10)
     print (result)
 
     start_g = time.perf_counter()

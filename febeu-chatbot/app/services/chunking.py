@@ -37,7 +37,7 @@ def create_chunk(sections: list, chunk_size: int, overlap: int):
             )
             chunk = {
                 "id" : str(id_chunk),
-                 "text": f"{section['title']}\n\n{section['content']}",
+                 "text": f"{section['title']}\n\n{content}",
                  "metadata":
                  {
                      "title": section["title"],

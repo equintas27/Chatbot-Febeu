@@ -2,9 +2,7 @@ from app.database.chromaDb import get_knowledge_collections
 from app.rag.gen_embeddings import generate_query_embeddings
 import time
 
-def retriever_knowledge(question: query, n_results: int):
-
-    collection = get_knowledge_collections()
+def retriever_knowledge(collection, question: str, n_results: int):
     
     start_emb = time.perf_counter()
     query_embedding = generate_query_embeddings(question)

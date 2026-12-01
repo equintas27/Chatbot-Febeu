@@ -101,7 +101,7 @@ febeu-chatbot/
 │   │   ├── embedder.py
 │   │   ├── gen_embeddings.py
 │   │   └── retriever.py
-│   │
+│   │   └── indexer.py
 │   └── llm/
 │       └── provider.py
 ├── main.py
