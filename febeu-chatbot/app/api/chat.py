@@ -7,6 +7,7 @@ from app.rag.indexer import index_knowledge
 
 generator = FEBEUGenerator()
 collection = index_knowledge()
+print("Registos no FastAPI:", collection.count())
 
 router = APIRouter()
 

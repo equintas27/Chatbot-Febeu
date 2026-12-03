@@ -8,6 +8,7 @@ RUN pip install --no-cache-dir .
 
 COPY febeu-chatbot/ .
 COPY knowledge_base/ /app/knowledge_base/
+COPY evaluation_dataset.jsonl /app/evaluation_dataset.jsonl
 
 EXPOSE 8000
 

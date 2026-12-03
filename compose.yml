@@ -35,6 +35,8 @@ services:
     image: chromadb/chroma:1.5.9
     container_name: chromadb
     restart: on-failure
+    ports: 
+      - 8001:8000
     volumes: 
     - chroma_data:/chroma/chroma
     networks:
